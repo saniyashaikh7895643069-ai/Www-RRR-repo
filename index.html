@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0a0e1a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>RR Erectors — Business Manager</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- PARTICLE BACKGROUND -->
+<div class="particle-bg"></div>
+
+<!-- ══════════════════════════════════════
+     PAGE 1: DASHBOARD
+══════════════════════════════════════ -->
+<div class="page active" id="page-dashboard">
+
+  <!-- HEADER -->
+  <div class="top-header">
+    <div class="header-logo">
+      <div class="logo-hex">RR</div>
+      <div class="logo-titles">
+        <span class="logo-top">R.R. ERECTORS</span>
+        <span class="logo-bot">Business Manager</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <div class="icon-btn" title="Settings">⚙️</div>
+    </div>
+  </div>
+
+  <!-- HERO BANNER -->
+  <div class="dash-hero">
+    <div class="dash-hero-grid">
+      <div>
+        <div class="dash-greeting">Good Day 👋</div>
+        <div class="dash-name">Nawazish<br><span>Siddiqui</span></div>
+        <div class="dash-date" id="currentDate">Loading...</div>
+      </div>
+      <div class="dash-badge">
+        <span class="badge-num" id="dash-total-enq">0</span>
+        <span class="badge-label">Total<br>Enquiries</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- STAT CARDS -->
+  <div class="stats-row">
+    <div class="stat-card orange" onclick="goToPage('enquiries')">
+      <div class="stat-icon-wrap">📋</div>
+      <span class="stat-num" id="stat-enquiries">0</span>
+      <span class="stat-label">Enquiries</span>
+    </div>
+    <div class="stat-card cyan" onclick="goToPage('invoices')">
+      <div class="stat-icon-wrap">🧾</div>
+      <span class="stat-num" id="stat-pending">0</span>
+      <span class="stat-label">Pending Pay</span>
+    </div>
+    <div class="stat-card green" onclick="goToPage('invoices')">
+      <div class="stat-icon-wrap">💰</div>
+      <span class="stat-num" id="stat-collected" style="font-size:16px">₹0</span>
+      <span class="stat-label">Collected</span>
+    </div>
+    <div class="stat-card red" onclick="goToPage('followup')">
+      <div class="stat-icon-wrap">📞</div>
+      <span class="stat-num" id="stat-followups">0</span>
+      <span class="stat-label">Follow-ups</span>
+    </div>
+  </div>
+
+  <!-- QUICK ACTIONS -->
+  <div class="section-title">Quick Actions</div>
+  <div class="quick-actions">
+    <button class="qa-btn" onclick="goToPage('enquiry')">
+      <div class="qa-icon">📋</div>
+      <div class="qa-label">New Enquiry</div>
+      <div class="qa-sub">Add client enquiry</div>
+    </button>
+    <button class="qa-btn" onclick="goToPage('quotation')">
+      <div class="qa-icon">🧾</div>
+      <div class="qa-label">New Quote</div>
+      <div class="qa-sub">Create & WhatsApp</div>
+    </button>
+    <button class="qa-btn" onclick="goToPage('enquiries')">
+      <div class="qa-icon">📊</div>
+      <div class="qa-label">All Enquiries</div>
+      <div class="qa-sub">View & manage</div>
+    </button>
+    <button class="qa-btn" onclick="openModal('modal-add-followup')">
+      <div class="qa-icon">📞</div>
+      <div class="qa-label">Add Follow-up</div>
+      <div class="qa-sub">Set reminder</div>
+    </button>
+  </div>
+
+  <!-- RECENT ACTIVITY -->
+  <div class="section-title">Recent Activity</div>
+  <div class="activity-list" id="recent-activity">
+    <div class="empty-state">
+      <div class="empty-icon">🚀</div>
+      <div class="empty-title">Welcome to RR Business Manager</div>
+      <div class="empty-sub">Add your first enquiry to get started!</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE 2: NEW ENQUIRY
+══════════════════════════════════════ -->
+<div class="page" id="page-enquiry">
+
+  <div class="top-header">
+    <div class="header-logo">
+      <button class="icon-btn" onclick="goToPage('dashboard')">←</button>
+      <div class="logo-titles" style="margin-left:8px">
+        <span class="logo-top" style="font-size:13px">NEW ENQUIRY</span>
+        <span class="logo-bot">Add client details</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-page">
+    <form id="enquiry-form">
+
+      <!-- CLIENT INFO -->
+      <div class="form-section">
+        <div class="form-section-title">👤 Client Information</div>
+        <div class="form-group">
+          <label class="form-label">Client / Company Name *</label>
+          <input class="form-input" id="enq-client" placeholder="e.g. ABC Steel Plant" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Phone *</label>
+            <input class="form-input" id="enq-phone" type="tel" placeholder="+91 XXXXX XXXXX">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Location</label>
+            <input class="form-input" id="enq-location" placeholder="City / State">
+          </div>
+        </div>
+      </div>
+
+      <!-- JOB INFO -->
+      <div class="form-section">
+        <div class="form-section-title">🔧 Job Details</div>
+        <div class="form-group">
+          <label class="form-label">Service Required *</label>
+          <select class="form-select" id="enq-service">
+            <option value="">— Select Service —</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Job Description</label>
+          <textarea class="form-textarea" id="enq-desc" placeholder="Details about the job, site conditions, tonnage, etc."></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Estimated Amount (₹)</label>
+          <input class="form-input" id="enq-amount" type="number" placeholder="0">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Notes / Source</label>
+          <input class="form-input" id="enq-notes" placeholder="Referral, site visit, WhatsApp, etc.">
+        </div>
+      </div>
+
+      <button type="submit" class="btn-primary">💾 Save Enquiry</button>
+      <button type="button" class="btn-secondary" onclick="goToPage('dashboard')">← Back to Dashboard</button>
+
+    </form>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE 3: QUOTATION / INVOICE
+══════════════════════════════════════ -->
+<div class="page" id="page-quotation">
+
+  <div class="top-header">
+    <div class="header-logo">
+      <button class="icon-btn" onclick="goToPage('dashboard')">←</button>
+      <div class="logo-titles" style="margin-left:8px">
+        <span class="logo-top" style="font-size:13px">QUOTATION BUILDER</span>
+        <span class="logo-bot">Create & share via WhatsApp</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-page">
+    <form id="quotation-form">
+
+      <!-- CLIENT INFO -->
+      <div class="form-section">
+        <div class="form-section-title">👤 Client Details</div>
+        <div class="form-group">
+          <label class="form-label">Client / Company Name *</label>
+          <input class="form-input" id="quot-client" placeholder="e.g. Ramesh Industries">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Phone</label>
+            <input class="form-input" id="quot-phone" type="tel" placeholder="+91 XXXXX">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Location</label>
+            <input class="form-input" id="quot-location" placeholder="City">
+          </div>
+        </div>
+      </div>
+
+      <!-- SERVICE -->
+      <div class="form-section">
+        <div class="form-section-title">🔧 Service & Amount</div>
+        <div class="form-group">
+          <label class="form-label">Service *</label>
+          <select class="form-select" id="quot-service">
+            <option value="">— Select Service —</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Scope of Work</label>
+          <textarea class="form-textarea" id="quot-desc" placeholder="Describe scope: tonnage, location, special conditions..."></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Base Amount (₹) *</label>
+          <input class="form-input" id="quot-amount" type="number" placeholder="0" oninput="calcAmounts()">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Validity / Terms</label>
+          <input class="form-input" id="quot-validity" placeholder="e.g. Valid for 30 days">
+        </div>
+      </div>
+
+      <!-- GST SECTION -->
+      <div class="form-section">
+        <div class="form-section-title">📊 GST Calculation</div>
+        <div class="gst-section">
+          <div class="gst-toggle-row">
+            <span class="gst-toggle-label">Apply GST?</span>
+            <label class="toggle-switch">
+              <input type="checkbox" id="gst-toggle">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="gst-breakdown" id="gst-breakdown">
+            <div style="font-size:12px;color:var(--text-muted);margin-bottom:8px;font-family:'Rajdhani',sans-serif;">Select GST Rate:</div>
+            <div class="gst-rate-row">
+              <button type="button" class="gst-rate-btn" data-rate="5">5%</button>
+              <button type="button" class="gst-rate-btn" data-rate="12">12%</button>
+              <button type="button" class="gst-rate-btn active" data-rate="18">18%</button>
+              <button type="button" class="gst-rate-btn" data-rate="28">28%</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- AMOUNT DISPLAY -->
+        <div class="amount-display">
+          <div class="amount-row">
+            <span class="amount-label">Base Amount</span>
+            <span class="amount-value" id="disp-base">₹0</span>
+          </div>
+          <div class="amount-row" id="gst-row-display" style="display:none;">
+            <span class="amount-label" id="disp-gst-pct">GST (18%)</span>
+            <span class="amount-value" id="disp-gst">₹0</span>
+          </div>
+          <div class="amount-total">
+            <span class="amount-label">GRAND TOTAL</span>
+            <span class="amount-value" id="disp-total">₹0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACTION BUTTONS -->
+      <button type="submit" class="btn-primary">💾 Save as Quotation</button>
+      <button type="button" id="btn-save-invoice" class="btn-secondary">🧾 Save as Invoice</button>
+      <button type="button" id="btn-whatsapp-quote" class="btn-whatsapp">💬 Share on WhatsApp</button>
+
+    </form>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE 4: ENQUIRIES LIST
+══════════════════════════════════════ -->
+<div class="page" id="page-enquiries">
+
+  <div class="top-header">
+    <div class="header-logo">
+      <div class="logo-hex">📋</div>
+      <div class="logo-titles" style="margin-left:8px">
+        <span class="logo-top" style="font-size:13px">ENQUIRIES</span>
+        <span class="logo-bot">All client enquiries</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="add-fab" onclick="goToPage('enquiry')" title="Add Enquiry">+</button>
+    </div>
+  </div>
+
+  <div class="filter-tabs">
+    <button class="filter-tab active" data-filter="enquiries" onclick="filterTab('enquiries','All',this)">All</button>
+    <button class="filter-tab" data-filter="enquiries" onclick="filterTab('enquiries','New',this)">New</button>
+    <button class="filter-tab" data-filter="enquiries" onclick="filterTab('enquiries','Quoted',this)">Quoted</button>
+    <button class="filter-tab" data-filter="enquiries" onclick="filterTab('enquiries','Won',this)">Won ✅</button>
+    <button class="filter-tab" data-filter="enquiries" onclick="filterTab('enquiries','Lost',this)">Lost ❌</button>
+  </div>
+
+  <div class="items-list" id="enquiries-list">
+    <div class="empty-state">
+      <div class="empty-icon">📋</div>
+      <div class="empty-title">No enquiries yet</div>
+      <div class="empty-sub">Tap + to add your first enquiry</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE 5: INVOICES LIST
+══════════════════════════════════════ -->
+<div class="page" id="page-invoices">
+
+  <div class="top-header">
+    <div class="header-logo">
+      <div class="logo-hex">🧾</div>
+      <div class="logo-titles" style="margin-left:8px">
+        <span class="logo-top" style="font-size:13px">QUOTES & INVOICES</span>
+        <span class="logo-bot">Payment tracking</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="add-fab" onclick="goToPage('quotation')" title="New Quote">+</button>
+    </div>
+  </div>
+
+  <div class="filter-tabs">
+    <button class="filter-tab active" data-filter="invoices" onclick="filterTab('invoices','All',this)">All</button>
+    <button class="filter-tab" data-filter="invoices" onclick="filterTab('invoices','Quote',this)">Quotes</button>
+    <button class="filter-tab" data-filter="invoices" onclick="filterTab('invoices','Pending',this)">Pending</button>
+    <button class="filter-tab" data-filter="invoices" onclick="filterTab('invoices','Paid',this)">Paid ✅</button>
+  </div>
+
+  <div class="items-list" id="invoices-list">
+    <div class="empty-state">
+      <div class="empty-icon">🧾</div>
+      <div class="empty-title">No invoices yet</div>
+      <div class="empty-sub">Create a quotation to get started</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE 6: FOLLOW-UP TRACKER
+══════════════════════════════════════ -->
+<div class="page" id="page-followup">
+
+  <div class="top-header">
+    <div class="header-logo">
+      <div class="logo-hex">📞</div>
+      <div class="logo-titles" style="margin-left:8px">
+        <span class="logo-top" style="font-size:13px">FOLLOW-UPS</span>
+        <span class="logo-bot">Never miss a client</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="add-fab" onclick="openModal('modal-add-followup')" title="Add Follow-up">+</button>
+    </div>
+  </div>
+
+  <div class="filter-tabs">
+    <button class="filter-tab active" data-filter="followup" onclick="filterTab('followup','Pending',this)">Pending</button>
+    <button class="filter-tab" data-filter="followup" onclick="filterTab('followup','Done',this)">Done ✅</button>
+    <button class="filter-tab" data-filter="followup" onclick="filterTab('followup','All',this)">All</button>
+  </div>
+
+  <div style="padding: 0 16px;" id="followup-list">
+    <div class="empty-state">
+      <div class="empty-icon">📞</div>
+      <div class="empty-title">All follow-ups clear!</div>
+      <div class="empty-sub">Tap + to add a client follow-up</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     BOTTOM NAVIGATION
+══════════════════════════════════════ -->
+<nav class="bottom-nav">
+  <button class="nav-btn active" data-page="dashboard">
+    <span class="nav-icon">🏠</span>
+    <span class="nav-label">Dashboard</span>
+  </button>
+  <button class="nav-btn" data-page="enquiries">
+    <span class="nav-icon">📋</span>
+    <span class="nav-label">Enquiries</span>
+  </button>
+  <button class="nav-btn" data-page="quotation">
+    <span class="nav-icon">🧾</span>
+    <span class="nav-label">Quote</span>
+  </button>
+  <button class="nav-btn" data-page="invoices">
+    <span class="nav-icon">💰</span>
+    <span class="nav-label">Invoices</span>
+  </button>
+  <button class="nav-btn" data-page="followup">
+    <span class="nav-icon">📞</span>
+    <span class="nav-label">Follow-up</span>
+  </button>
+</nav>
+
+<!-- ══════════════════════════════════════
+     MODAL: ADD FOLLOW-UP
+══════════════════════════════════════ -->
+<div class="modal-overlay" id="modal-add-followup" onclick="if(event.target===this)closeModal('modal-add-followup')">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">📞 Add Follow-up</div>
+
+    <form id="followup-form">
+      <div class="form-group">
+        <label class="form-label">Client Name *</label>
+        <input class="form-input" id="fu-client" placeholder="Client / Company name">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Phone *</label>
+        <input class="form-input" id="fu-phone" type="tel" placeholder="+91 XXXXX XXXXX">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Service / Job</label>
+        <input class="form-input" id="fu-service" placeholder="EOT Crane, Chimney, etc.">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Last Called</label>
+          <input class="form-input" id="fu-lastcall" type="date">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Next Call</label>
+          <input class="form-input" id="fu-nextcall" type="date">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Priority</label>
+        <select class="form-select" id="fu-priority">
+          <option value="High">🔴 High</option>
+          <option value="Medium" selected>🟡 Medium</option>
+          <option value="Low">🟢 Low</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Notes</label>
+        <textarea class="form-textarea" id="fu-notes" placeholder="What was discussed? Next steps?" style="min-height:60px"></textarea>
+      </div>
+      <button type="submit" class="btn-primary">💾 Save Follow-up</button>
+      <button type="button" class="btn-secondary" onclick="closeModal('modal-add-followup')" style="margin-top:8px">Cancel</button>
+    </form>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
